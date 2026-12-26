@@ -1,0 +1,47 @@
+name: mk_tem
+instrument: Hitachi HT7800
+full_width: 5120
+full_height: 4005
+active_height: 3840
+pixel_size_nm_by_mag:
+  4000: 3.7250
+  5000: 2.9800
+  6000: 2.4833
+  7000: 2.1286
+  10000: 1.4900
+  12000: 1.2417
+  15000: 0.9933
+  20000: 0.7450
+
+tiers:
+  low_mag:
+    max_mag: 7000
+    labels: [Cyto, Nu, DMS, DMS_candidate, GA]
+  high_mag:
+    min_mag: 10000
+    labels: [Mito, aGr, dGr, Gr, V, MVB, Ly, DMS, DMS_candidate, ER, GA, Gly]
+
+# eq_d_nm 为初始参考区间，尚未经本批次校准，不参与过滤或定量。
+# domain 按描画区域统计，数量指多边形数。颜色为 RGB。
+labels:
+  Cyto:          {color: [0, 224, 190],   geometry: domain,   eq_d_nm: [5000, 120000]}
+  Nu:            {color: [127, 130, 255], geometry: instance, eq_d_nm: [1000, 40000]}
+  DMS:           {color: [0, 189, 255],   geometry: domain,   eq_d_nm: [50, 30000]}
+  DMS_candidate: {color: [255, 160, 30],  geometry: domain,   eq_d_nm: [50, 30000]}
+  GA:            {color: [221, 111, 255], geometry: domain,   eq_d_nm: [200, 10000]}
+  Mito:          {color: [255, 76, 84],   geometry: instance, eq_d_nm: [150, 3000]}
+  aGr:           {color: [119, 235, 62],  geometry: instance, eq_d_nm: [100, 800]}
+  dGr:           {color: [255, 225, 40],  geometry: instance, eq_d_nm: [50, 400]}
+  Gr:            {color: [21, 168, 81],   geometry: instance, eq_d_nm: [50, 1000]}
+  V:             {color: [255, 135, 190], geometry: instance, eq_d_nm: [30, 2000]}
+  MVB:           {color: [172, 83, 255],  geometry: instance, eq_d_nm: [100, 1800]}
+  Ly:            {color: [175, 108, 48],  geometry: instance, eq_d_nm: [100, 2000]}
+  ER:            {color: [83, 148, 255],  geometry: domain,   eq_d_nm: [30, 10000]}
+  Gly:           {color: [172, 235, 216], geometry: domain,   eq_d_nm: [10, 5000]}
+
+# 仅供与 20260713 手标对比，审校与定量保留原标签。
+benchmark_label_map:
+  aGr: Gr
+  dGr: Gr
+  DMS_candidate: DMS
+review_confidence_threshold: 0.8

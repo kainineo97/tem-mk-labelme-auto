@@ -1,0 +1,16 @@
+*.tif
+*.tiff
+*.sdf
+*.zip
+data/
+work/
+models/
+outputs/
+*.pt
+*.pth
+*.onnx
+*.joblib
+__pycache__/
+.pytest_cache/
+*.pyc
+*.log
